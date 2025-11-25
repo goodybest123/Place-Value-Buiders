@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Place Value Builders</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif;
+      background-color: #5fb3e3;
+      min-height: 100vh;
+      overflow: hidden;
+      margin: 0;
+    }
+    
+    #root {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      overflow-y: auto; /* Allow scrolling within the app if needed */
+    }
+
+    .blueprint-grid {
+      background-color: #0c4a6e; /* Solid dark blue */
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 12px solid #a16207; /* wood frame */
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3), inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .creation-grid {
+      background-color: #ca8a04; /* Solid dark yellow/gold */
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 12px solid #a16207; /* wood frame */
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3), inset 0 0 10px rgba(0,0,0,0.5);
+    }
+    
+    .block-ones { background-color: #facc15; border-bottom: 4px solid #eab308; } /* Yellow */
+    .block-tens { background-color: #4ade80; border-bottom: 4px solid #22c55e; } /* Green */
+    .block-hundreds { background-color: #f87171; border-bottom: 4px solid #ef4444; } /* Red */
+    
+    @keyframes snap-in {
+      0% { transform: scale(1.2); opacity: 0; }
+      80% { transform: scale(0.95); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-snap-in {
+      animation: snap-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: #f00;
+        opacity: 0;
+        animation: confetti-fall 2s ease-out forwards;
+    }
+
+    @keyframes confetti-fall {
+        0% { transform: translateY(-100px) rotateZ(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotateZ(720deg); opacity: 0; }
+    }
+
+    /* Background Animations */
+    @keyframes drift-right {
+      from { transform: translateX(-200px); }
+      to { transform: translateX(120vw); }
+    }
+    
+    @keyframes float-gentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .animate-drift-slow { animation: drift-right 60s linear infinite; }
+    .animate-drift-medium { animation: drift-right 40s linear infinite; }
+    .animate-drift-fast { animation: drift-right 25s linear infinite; }
+    
+    .animate-float-gentle { animation: float-gentle 6s ease-in-out infinite; }
+    .animate-float-delayed { animation: float-gentle 8s ease-in-out infinite 1s; }
+    
+  </style>
+</head>
+  <body class="font-sans">
+    <div id="root"></div>
+    
+    <audio id="music-audio" loop src="https://commondatastorage.googleapis.com/codeskulptor-assets/sounddogs/soundtrack.mp3" crossorigin="anonymous" preload="auto"></audio>
+    <audio id="block-action-audio" src="https://commondatastorage.googleapis.com/codeskulptor-demos/pyman_assets/eatedible.ogg" crossorigin="anonymous" preload="auto"></audio>
+    <audio id="correct-audio" src="https://commondatastorage.googleapis.com/codeskulptor-demos/pyman_assets/ateapill.ogg" crossorigin="anonymous" preload="auto"></audio>
+    
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
